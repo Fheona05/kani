@@ -238,36 +238,50 @@ static void managePatients() {
 }
 
 
-    static void viewPatients() {
-        String sql = "SELECT * FROM patients";
-        try {
-            String[] headers = {"ID", "Name", "DOB", "Contact"};
-            String[] cols = {"patient_id", "name", "dob", "contact_number"};
-            db.viewRecords(sql, headers, cols);
-        } catch (Exception e) { System.out.println("❌ " + e.getMessage()); }
+   static void viewPatients() {
+    String sql = "SELECT * FROM patients";
+    try {
+        String[] headers = {"ID", "Name", "DOB", "Contact", "Illness"};
+        String[] cols = {"patient_id", "name", "dob", "contact_number", "illness"};
+        db.viewRecords(sql, headers, cols);
+    } catch (Exception e) {
+        System.out.println("❌ " + e.getMessage());
     }
+}
 
-    static void addPatient() {
-        System.out.print("Name: "); String name = sc.nextLine();
-        System.out.print("DOB (yyyy-mm-dd): "); String dob = sc.nextLine();
-        System.out.print("Contact: "); String contact = sc.nextLine();
-        String sql = "INSERT INTO patients(name, dob, contact_number) VALUES(?,?,?)";
-        db.addRecord(sql, name, dob, contact);
-    }
+static void addPatient() {
+    System.out.print("Name: "); 
+    String name = sc.nextLine();
+    System.out.print("DOB (yyyy-mm-dd): "); 
+    String dob = sc.nextLine();
+    System.out.print("Contact: "); 
+    String contact = sc.nextLine();
+    System.out.print("Illness: "); 
+    String illness = sc.nextLine();
 
-    static void updatePatient() {
-        viewPatients();
-        System.out.print("Patient ID to update: "); 
-        String id = sc.nextLine();
-        System.out.print("New Name: ");
-        String name = sc.nextLine();
-        System.out.print("New DOB: ");
-        String dob = sc.nextLine();
-        System.out.print("New Contact: ");
-        String contact = sc.nextLine();
-        String sql = "UPDATE patients SET name=?, dob=?, contact_number=? WHERE patient_id=?";
-        db.updateRecord(sql, name, dob, contact, id);
-    }
+    String sql = "INSERT INTO patients(name, dob, contact_number, illness) VALUES(?,?,?,?)";
+    db.addRecord(sql, name, dob, contact, illness);
+    System.out.println("✅ Patient Added!");
+}
+
+static void updatePatient() {
+    viewPatients();
+    System.out.print("Patient ID to update: "); 
+    String id = sc.nextLine();
+    System.out.print("New Name: "); 
+    String name = sc.nextLine();
+    System.out.print("New DOB: "); 
+    String dob = sc.nextLine();
+    System.out.print("New Contact: "); 
+    String contact = sc.nextLine();
+    System.out.print("New Illness: "); 
+    String illness = sc.nextLine();
+
+    String sql = "UPDATE patients SET name=?, dob=?, contact_number=?, illness=? WHERE patient_id=?";
+    db.updateRecord(sql, name, dob, contact, illness, id);
+    System.out.println("✅ Patient Updated!");
+}
+
 
     static void deletePatient() {
         viewPatients();
@@ -382,3 +396,5 @@ static void manageServices() {
     } while (c != 4);
 }
 }
+
+
